@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Bibliothèque{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+
+        <div class="eyebrow">
+            Get in Touch
+        </div>
+
+        <h1 class="page-title">
+            We'd love to<br>
+            hear from you.
+        </h1>
+
+        <p class="page-description">
+            Have a question about the library?
+            Our team is always happy to help.
+        </p>
+
+    </div>
+
+
+    <div style="
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:25px;
+    ">
+
+        <div style="
+            background:var(--navy);
+            color:white;
+            padding:40px;
+            border-radius:18px;
+        ">
+
+            <div class="eyebrow">
+                Contact Information
+            </div>
+
+            <h2 style="
+                font-family:'Playfair Display',serif;
+                font-size:32px;
+                margin-bottom:25px;
+            ">
+                Let's talk.
+            </h2>
+
+            <p style="color:#adb7c7;">
+                support@bibliotheque.com
+            </p>
+
+            <p style="color:#adb7c7; margin-top:10px;">
+                +91 98765 43210
+            </p>
+
+            <p style="color:#adb7c7; margin-top:10px;">
+                Raipur, Chhattisgarh, India
+            </p>
+
+        </div>
+
+
+        <div style="
+            background:white;
+            padding:40px;
+            border-radius:18px;
+            box-shadow:var(--shadow);
+        ">
+
+            <h3 style="
+                font-family:'Playfair Display',serif;
+                font-size:26px;
+                margin-bottom:20px;
+            ">
+                Send us a message
+            </h3>
+
+            <input
+                type="text"
+                placeholder="Your name"
+                style="
+                    width:100%;
+                    padding:14px;
+                    margin-bottom:15px;
+                    border:1px solid var(--border);
+                    border-radius:8px;
+                "
+            >
+
+            <input
+                type="email"
+                placeholder="Your email"
+                style="
+                    width:100%;
+                    padding:14px;
+                    margin-bottom:15px;
+                    border:1px solid var(--border);
+                    border-radius:8px;
+                "
+            >
+
+            <textarea
+                rows="5"
+                placeholder="How can we help?"
+                style="
+                    width:100%;
+                    padding:14px;
+                    margin-bottom:15px;
+                    border:1px solid var(--border);
+                    border-radius:8px;
+                    resize:vertical;
+                "
+            ></textarea>
+
+            <button class="btn btn-gold">
+                Send Message →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

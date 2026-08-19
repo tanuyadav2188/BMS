@@ -1,0 +1,180 @@
+{% extends "dashboard_base.html" %}
+
+
+{% block dashboard_title %}
+Categories | Bibliothèque
+{% endblock %}
+
+
+{% block dashboard_heading %}
+Categories
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <div class="eyebrow">
+            Library
+        </div>
+
+        <h1 class="page-title">
+            Categories
+        </h1>
+
+        <p class="page-description">
+            Organize your books into categories.
+        </p>
+
+    </div>
+
+
+    <a
+        href="{% url 'category_create' %}"
+        class="btn btn-primary"
+    >
+        + Add Category
+    </a>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-body">
+
+        {% if categories %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Books</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for category in categories %}
+
+                            <tr>
+
+                                <!-- Category Name -->
+
+                                <td>
+                                    <strong>
+                                        {{ category.name }}
+                                    </strong>
+                                </td>
+
+
+                                <!-- Description -->
+
+                                <td>
+
+                                    {% if category.description %}
+
+                                        {{ category.description|truncatechars:100 }}
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            No description
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Number of Books -->
+
+                                <td>
+
+                                    <span class="badge bg-info">
+                                        {{ category.books.count }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Actions -->
+
+                                <td>
+
+                                    <div class="d-flex gap-1">
+
+                                        <a
+                                            href="{% url 'category_update' category.pk %}"
+                                            class="btn btn-sm btn-warning"
+                                        >
+                                            Edit
+                                        </a>
+
+
+                                        <a
+                                            href="{% url 'category_delete' category.pk %}"
+                                            class="btn btn-sm btn-danger"
+                                        >
+                                            Delete
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+            <div class="text-center py-5">
+
+                <div class="mb-3" style="font-size: 40px;">
+                    ◫
+                </div>
+
+                <h4>
+                    No categories found
+                </h4>
+
+                <p class="text-muted">
+                    Start by creating your first book category.
+                </p>
+
+
+                <a
+                    href="{% url 'category_create' %}"
+                    class="btn btn-primary"
+                >
+                    + Add Category
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

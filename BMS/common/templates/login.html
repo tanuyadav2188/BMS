@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}
+Sign In | Bibliothèque
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+    .login-page {
+        min-height: calc(100vh - 76px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .login-art {
+        background: var(--navy);
+        color: white;
+        padding: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-art h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 58px;
+        line-height: 1.05;
+        max-width: 500px;
+        margin: 15px 0 0;
+    }
+
+    .login-art p {
+        color: #aeb8c8;
+        max-width: 450px;
+        margin-top: 20px;
+        line-height: 1.7;
+    }
+
+    .login-form-area {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        background: #fafafa;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 430px;
+        background: white;
+        padding: 40px;
+        border-radius: 14px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+    }
+
+    .login-box h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 36px;
+        color: var(--navy);
+        margin: 0;
+    }
+
+    .login-subtitle {
+        color: var(--muted);
+        margin: 8px 0 30px;
+        line-height: 1.5;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--navy);
+    }
+
+    .form-group input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 14px 15px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: white;
+        outline: none;
+        font-size: 14px;
+        color: var(--navy);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input::placeholder {
+        color: #9aa3af;
+    }
+
+    .form-group input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(199, 154, 85, 0.12);
+    }
+
+    .login-button {
+        width: 100%;
+        justify-content: center;
+        margin-top: 5px;
+        cursor: pointer;
+    }
+
+    .error {
+        padding: 13px 15px;
+        margin-bottom: 20px;
+        border-radius: 9px;
+        background: #fff0f0;
+        color: var(--red);
+        border: 1px solid rgba(220, 38, 38, 0.12);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 800px) {
+        .login-page {
+            grid-template-columns: 1fr;
+            min-height: calc(100vh - 76px);
+        }
+
+        .login-art {
+            display: none;
+        }
+
+        .login-form-area {
+            padding: 25px 18px;
+        }
+
+        .login-box {
+            padding: 30px 24px;
+            box-shadow: none;
+            border: 1px solid var(--border);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .login-box {
+            padding: 25px 20px;
+        }
+
+        .login-box h2 {
+            font-size: 30px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-art">
+
+        <div class="eyebrow">
+            Welcome Back
+        </div>
+
+        <h1>
+            Continue your<br>
+            reading journey.
+        </h1>
+
+        <p>
+            Sign in to access your personal library,
+            manage books, and keep track of everything
+            you're reading.
+        </p>
+
+    </div>
+
+
+    <div class="login-form-area">
+
+        <div class="login-box">
+
+            <h2>Sign in</h2>
+
+            <p class="login-subtitle">
+                Enter your credentials to access your library.
+            </p>
+
+
+            {% if error %}
+                <div class="error" role="alert">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+
+            {% if form.non_field_errors %}
+                <div class="error" role="alert">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+            <form method="POST" novalidate>
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        value="{{ request.POST.username|default:'' }}"
+                        required
+                        autofocus
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-gold login-button">
+                    Sign In →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

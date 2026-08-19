@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ | Bibliothèque{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+
+        <div class="eyebrow">
+            Help Center
+        </div>
+
+        <h1 class="page-title">
+            Frequently asked<br>
+            questions.
+        </h1>
+
+        <p class="page-description">
+            Everything you need to know about using
+            Bibliothèque.
+        </p>
+
+    </div>
+
+
+    <div style="
+        display:grid;
+        gap:15px;
+        max-width:850px;
+    ">
+
+        <div style="
+            background:white;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:var(--shadow);
+        ">
+
+            <h3>
+                How do I borrow a book?
+            </h3>
+
+            <p style="color:var(--muted); margin-top:8px;">
+                Search for the book in the library,
+                open its details and select the borrow
+                option when it is available.
+            </p>
+
+        </div>
+
+
+        <div style="
+            background:white;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:var(--shadow);
+        ">
+
+            <h3>
+                How can I see my borrowed books?
+            </h3>
+
+            <p style="color:var(--muted); margin-top:8px;">
+                Your dashboard provides a complete overview
+                of books currently borrowed by you.
+            </p>
+
+        </div>
+
+
+        <div style="
+            background:white;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:var(--shadow);
+        ">
+
+            <h3>
+                Can I search by category?
+            </h3>
+
+            <p style="color:var(--muted); margin-top:8px;">
+                Yes. Books can be filtered by genre,
+                author, publication year and availability.
+            </p>
+
+        </div>
+
+
+        <div style="
+            background:white;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:var(--shadow);
+        ">
+
+            <h3>
+                What happens when a book is unavailable?
+            </h3>
+
+            <p style="color:var(--muted); margin-top:8px;">
+                You can add yourself to the waiting list
+                and receive a notification when the book
+                becomes available.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "dashboard_base.html" %}
+
+
+{% block dashboard_title %}
+Dashboard | Bibliothèque
+{% endblock %}
+
+
+{% block dashboard_heading %}
+Dashboard
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<div>
+
+    <div class="eyebrow">
+        Library Overview
+    </div>
+
+    <h1 class="page-title">
+        Good morning, {{ user.username }}.
+    </h1>
+
+    <p class="page-description">
+        Here's what's happening with your library today.
+    </p>
+
+</div>
+
+
+<!-- Dashboard cards will go here -->
+
+{% endblock %}

@@ -1,0 +1,373 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Bibliothèque{% endblock %}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        :root {
+            --navy: #101827;
+            --navy-light: #182337;
+            --cream: #f8f6f0;
+            --white: #ffffff;
+            --gold: #c79a55;
+            --gold-light: #e7c991;
+            --text: #202735;
+            --muted: #788092;
+            --border: #e7e4dc;
+            --green: #3d8067;
+            --red: #b65c5c;
+            --shadow: 0 18px 50px rgba(16, 24, 39, .08);
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 76px;
+            background: var(--navy);
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--gold);
+            color: var(--navy);
+
+            border-radius: 10px;
+            font-size: 19px;
+        }
+
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            letter-spacing: .3px;
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+
+        .nav-links a {
+            color: #d6dbe5;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+
+        .nav-login {
+            background: var(--gold);
+            color: var(--navy) !important;
+
+            padding: 9px 18px;
+            border-radius: 8px;
+
+            font-weight: 700;
+        }
+
+
+        /* CONTAINER */
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: var(--navy);
+            color: #aeb6c5;
+            margin-top: 80px;
+            padding: 50px 6%;
+        }
+
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+
+        .footer-text {
+            max-width: 400px;
+            font-size: 14px;
+        }
+
+
+        .footer-copy {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+
+            text-align: center;
+            font-size: 13px;
+        }
+
+
+        /* BUTTON */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 12px 20px;
+
+            border-radius: 9px;
+
+            background: var(--navy);
+            color: white;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            border: none;
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+
+        .btn:hover {
+            background: #26334a;
+            transform: translateY(-1px);
+        }
+
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+        }
+
+
+        /* PAGE HEADER */
+
+        .page-header {
+            padding: 70px 0 35px;
+        }
+
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.1;
+            color: var(--navy);
+        }
+
+
+        .page-description {
+            max-width: 650px;
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+    </style>
+
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="{% url 'common:home' %}" class="brand">
+
+            <span class="brand-icon">
+                ◈
+            </span>
+
+            <span class="brand-name">
+                Bibliothèque
+            </span>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="{% url 'common:home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'common:about' %}">
+                About
+            </a>
+
+            <a href="{% url 'common:faq' %}">
+                FAQ
+            </a>
+
+            <a href="{% url 'common:contact' %}">
+                Contact
+            </a>
+
+            <a href="{% url 'common:login' %}" class="nav-login">
+                Sign in
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div>
+
+                <div class="footer-brand">
+                    Bibliothèque
+                </div>
+
+                <p class="footer-text">
+                    A refined digital library management platform
+                    designed to help you discover, organize and
+                    manage your collection effortlessly.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>Library Hours</strong>
+
+                <p class="footer-text">
+                    Monday — Friday<br>
+                    9:00 AM — 7:00 PM
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-copy">
+            © {% now "Y" %} Bibliothèque. Crafted for better reading.
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

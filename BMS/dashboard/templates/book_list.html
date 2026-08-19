@@ -1,0 +1,236 @@
+{% extends "dashboard_base.html" %}
+
+
+{% block dashboard_title %}
+Books | Bibliothèque
+{% endblock %}
+
+
+{% block dashboard_heading %}
+Books
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <div class="eyebrow">
+            Library
+        </div>
+
+        <h1 class="page-title">
+            Books
+        </h1>
+
+        <p class="page-description">
+            Manage and organize all books in your library.
+        </p>
+    </div>
+
+
+    <a
+        href="{% url 'book_create' %}"
+        class="btn btn-primary"
+    >
+        + Add Book
+    </a>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-body">
+
+        {% if books %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Cover</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Quantity</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for book in books %}
+
+                            <tr>
+
+                                <!-- Cover -->
+
+                                <td>
+
+                                    {% if book.cover %}
+
+                                        <img
+                                            src="{{ book.cover.url }}"
+                                            alt="{{ book.title }}"
+                                            class="cover-image rounded"
+                                        >
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            No cover
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Title -->
+
+                                <td>
+
+                                    <strong>
+                                        {{ book.title }}
+                                    </strong>
+
+                                </td>
+
+
+                                <!-- Author -->
+
+                                <td>
+                                    {{ book.author }}
+                                </td>
+
+
+                                <!-- Category -->
+
+                                <td>
+
+                                    {% if book.category %}
+
+                                        {{ book.category.name }}
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            Uncategorized
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Status -->
+
+                                <td>
+
+                                    <span class="badge
+                                        {% if book.status == 'available' %}
+                                            bg-success
+                                        {% elif book.status == 'borrowed' %}
+                                            bg-warning text-dark
+                                        {% elif book.status == 'reserved' %}
+                                            bg-info
+                                        {% else %}
+                                            bg-danger
+                                        {% endif %}
+                                    ">
+
+                                        {{ book.get_status_display }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Quantity -->
+
+                                <td>
+                                    {{ book.available_quantity }}/{{ book.quantity }}
+                                </td>
+
+
+                                <!-- Actions -->
+
+                                <td>
+
+                                    <div class="d-flex gap-1">
+
+                                        <a
+                                            href="{% url 'book_detail' book.pk %}"
+                                            class="btn btn-sm btn-info"
+                                        >
+                                            View
+                                        </a>
+
+
+                                        <a
+                                            href="{% url 'book_update' book.pk %}"
+                                            class="btn btn-sm btn-warning"
+                                        >
+                                            Edit
+                                        </a>
+
+
+                                        <a
+                                            href="{% url 'book_delete' book.pk %}"
+                                            class="btn btn-sm btn-danger"
+                                        >
+                                            Delete
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+            <div class="text-center py-5">
+
+                <h4>
+                    No books found
+                </h4>
+
+                <p class="text-muted">
+                    Start by adding your first book.
+                </p>
+
+
+                <a
+                    href="{% url 'book_create' %}"
+                    class="btn btn-primary"
+                >
+                    Add Book
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
